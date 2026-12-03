@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'image_ingestor = procesador_imagen_camara.image_ingestor:main',
         ],
     },
 )
