@@ -3,11 +3,19 @@ from cv_bridge import CvBridge, CvBridgeError
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.time import Time
 from sensor_msgs.msg import Image
+
+from procesador_imagen_camara.frame_filter import FrameDistinctnessFilter
 
 NODE_NAME: str = 'image_ingestor'
 IMAGE_TOPIC_PARAM: str = 'image_topic'
 DEFAULT_IMAGE_TOPIC: str = '/image_raw'
+MIN_DIFFERENCE_PARAM: str = 'min_mean_pixel_difference'
+# Con la escena quieta, el ruido del sensor de una webcam da diferencias
+# medias de ~1 nivel de gris entre frames; 3.0 exige un cambio real.
+DEFAULT_MIN_MEAN_PIXEL_DIFFERENCE: float = 3.0
+TARGET_IMAGE_COUNT: int = 10
 # usb_cam publica en RGB; OpenCV trabaja en BGR, así que pedimos a cv_bridge
 # que haga la conversión de canales al recibir cada mensaje.
 OPENCV_ENCODING: str = 'bgr8'
@@ -18,21 +26,30 @@ SUBSCRIPTION_QUEUE_DEPTH: int = 10
 
 class ImageIngestor(Node):
     """
-    Suscriptor que recibe mensajes Image y los convierte a imágenes OpenCV.
+    Suscriptor que ingiere imágenes distintas entre sí desde la cámara.
 
-    La conversión se hace exclusivamente con cv_bridge, tal y como exige
-    el enunciado de la práctica.
+    Convierte cada mensaje Image a OpenCV exclusivamente con cv_bridge y
+    solo acepta los frames que FrameDistinctnessFilter considera distintos,
+    hasta reunir TARGET_IMAGE_COUNT imágenes.
     """
 
     def __init__(self) -> None:
-        """Declarar parámetros, crear el puente cv_bridge y la suscripción."""
+        """Declarar parámetros, crear el filtro, cv_bridge y la suscripción."""
         super().__init__(NODE_NAME)
         self._bridge: CvBridge = CvBridge()
+        self._accepted_frames: list[np.ndarray] = []
 
         image_topic: str = self.declare_parameter(
             IMAGE_TOPIC_PARAM,
             DEFAULT_IMAGE_TOPIC,
         ).get_parameter_value().string_value
+        min_difference: float = self.declare_parameter(
+            MIN_DIFFERENCE_PARAM,
+            DEFAULT_MIN_MEAN_PIXEL_DIFFERENCE,
+        ).get_parameter_value().double_value
+        self._frame_filter: FrameDistinctnessFilter = (
+            FrameDistinctnessFilter(min_difference)
+        )
 
         self._image_subscription = self.create_subscription(
             Image,
@@ -40,24 +57,54 @@ class ImageIngestor(Node):
             self._image_callback,
             SUBSCRIPTION_QUEUE_DEPTH,
         )
-        self.get_logger().info(f'Escuchando imágenes en {image_topic}')
+        self.get_logger().info(
+            f'Escuchando imágenes en {image_topic}. Esperando '
+            f'{TARGET_IMAGE_COUNT} imágenes distintas '
+            f'(diferencia media mínima: {min_difference})'
+        )
 
     def _image_callback(self, msg: Image) -> None:
         """
-        Recibir un mensaje de la cámara y convertirlo a imagen OpenCV.
+        Convertir el mensaje recibido y aceptarlo si es una imagen distinta.
 
         Args:
             msg: Mensaje sensor_msgs/msg/Image publicado por usb_cam.
         """
+        if self._is_ingestion_complete():
+            return
+
         frame: np.ndarray | None = self._convert_to_opencv(msg)
         if frame is None:
             return
 
-        height, width = frame.shape[:2]
+        stamp_ns: int = Time.from_msg(msg.header.stamp).nanoseconds
+        if not self._frame_filter.is_distinct(
+            frame,
+            stamp_ns,
+            self._accepted_frames,
+        ):
+            return
+
+        self._frame_filter.mark_accepted(stamp_ns)
+        self._accepted_frames.append(frame)
         self.get_logger().info(
-            f'Imagen recibida: {width}x{height} '
-            f'(encoding original: {msg.encoding})'
+            f'Imagen distinta aceptada '
+            f'{len(self._accepted_frames)}/{TARGET_IMAGE_COUNT}'
         )
+
+        if self._is_ingestion_complete():
+            self.get_logger().info(
+                f'Ingesta completada: {TARGET_IMAGE_COUNT} imágenes distintas'
+            )
+
+    def _is_ingestion_complete(self) -> bool:
+        """
+        Indicar si ya se han reunido todas las imágenes objetivo.
+
+        Returns:
+            True cuando se han aceptado TARGET_IMAGE_COUNT imágenes.
+        """
+        return len(self._accepted_frames) >= TARGET_IMAGE_COUNT
 
     def _convert_to_opencv(self, msg: Image) -> np.ndarray | None:
         """
