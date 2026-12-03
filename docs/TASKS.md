@@ -2,18 +2,17 @@
 
 ## Contenido
 
-* 1. Objetivo de la Práctica
-* 2. Entorno de Trabajo (Punto de Partida)
-  * a. ¿Cómo arrancar el entorno?
-* 3. Tareas
-  * Parte 1: Requisitos Mínimos
-  * Parte 2: Retos Opcionales
-  * Parte 3: Calidad del Código
-* 5. Evaluación y Detalles
-* 6. Criterios de Calificación
-* 7. Penalizaciones
-* 8. Entrega
-* 9. Recursos de Apoyo y Notas Extra
+* [1. Objetivo de la Práctica](#1-objetivo-de-la-práctica)
+* [2. Entorno de Trabajo (Punto de Partida)](#2-entorno-de-trabajo-punto-de-partida)
+  * [a. ¿Cómo arrancar el entorno?](#a-cómo-arrancar-el-entorno)
+* [3. Tareas](#3-tareas)
+  * [Parte 1: Requisitos](#parte-1-requisitos)
+  * [Parte 3: Calidad del Código](#parte-3-calidad-del-código)
+* [5. Evaluación y Detalles](#5-evaluación-y-detalles)
+* [6. Criterios de Calificación](#6-criterios-de-calificación)
+* [7. Penalizaciones](#7-penalizaciones)
+* [8. Entrega](#8-entrega)
+* [9. Recursos de Apoyo y Notas Extra](#9-recursos-de-apoyo-y-notas-extra)
 
 ---
 
@@ -30,7 +29,7 @@ Partiendo del entorno Dockerizado de ROS 2 y Visual Studio Code. En el entorno s
 * La simulación completa del robot UR3e.
 * Todos los paquetes de ROS 2 necesarios.
 
-Para realizar esta práctica necesitaréis utilizar adicionalmente los paquetes de ROS 2 `usb_cam` y `camera_calibration`, así como la librería OpenCV. Además, deberéis generar un paquete propio en ROS 2 Jazzy donde alojaréis todo el contenido desarrollado en la práctica.
+Para realizar esta práctica necesitaréis utilizar adicionalmente los paquetes de ROS 2 `usb_cam` y `camera_calibration`, así como la librería **OpenCV**. Además, deberéis generar un paquete propio en ROS 2 Jazzy donde alojaréis todo el contenido desarrollado en la práctica.
 
 ### a. ¿Cómo arrancar el entorno?
 
@@ -78,7 +77,7 @@ Esta es una práctica en parejas, pero la evaluación del trabajo será estricta
 
 ## 7. Penalizaciones
 
-* **Fuera de plazo:** Una entrega fuera de plazo supone una nota máxima del 75% si se entrega en un plazo menor a 24h posteriores de la finalización del plazo original. Cualquier commit registrado en el repositorio con una fecha y hora posterior a la fecha límite de entrega se considerará como una entrega tardía; en caso de entrega fuera del plazo de 24 horas extra, la tarea será evaluada como un suspenso.
+* **Fuera de plazo:** Una entrega fuera de plazo supone una nota máxima del 75% si se entrega en un plazo menor a 24h posteriores a la finalización del plazo original. Cualquier commit registrado en el repositorio con una fecha y hora posterior a la fecha límite de entrega se considerará como una entrega tardía; en caso de entrega fuera del plazo de 24 horas extra, la tarea será evaluada como un suspenso.
 * **Uso abusivo de IA:** El uso de herramientas de Inteligencia Artificial de forma abusiva o copiando bloques de código sin comprender su funcionamiento supondrá un 0 inmediato. El profesor podrá preguntar al alumno en caso de duda.
 
 ## 8. Entrega
