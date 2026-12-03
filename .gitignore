@@ -50,8 +50,8 @@ qtcreator-*
 # Catkin custom files
 CATKIN_IGNORE
 
-#Archivos MAC
-.DS_Store
-
 # Imágenes capturadas y procesadas en ejecución
 ros_workspace/src/procesador_imagen_camara/imagenes/
+
+#Archivos de MacOS
+.DS_Store
