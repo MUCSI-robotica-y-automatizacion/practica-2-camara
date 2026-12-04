@@ -32,6 +32,11 @@ cd ~/ros_workspace && colcon build --packages-select procesador_imagen_camara
 source install/setup.bash
 ```
 
+> **Importante:** `colcon build` copia el código de `src/` a `install/`, y
+> `ros2 run` ejecuta esa copia. Tras **cada cambio** en el código hay que
+> volver a compilar; si no, se ejecuta la versión anterior. Además, en cada
+> terminal nueva del contenedor hay que repetir `source install/setup.bash`.
+
 ### 2. Paso 1: publicador de imágenes con `usb_cam`
 
 ```bash
