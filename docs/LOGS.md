@@ -8,4 +8,35 @@ Documentación interna de la actividad:
 
 ## Registro de Actividades Realizadas
 
-### 1. 
+### 1. Preparación del repositorio y del paquete (Emilio, 3 de diciembre)
+
+- Se añade el entorno Docker de partida (ROS 2 Jazzy) y la versión corregida del
+  enunciado, ya sin retos opcionales.
+- Se crea el paquete `procesador_imagen_camara` (`ament_python`), que aloja el
+  desarrollo de la práctica.
+- El `.gitignore` excluye la carpeta `imagenes/`: las capturas se generan al
+  ejecutar y no se versionan.
+
+### 2. Paso 1: publicador de imágenes (Emilio)
+
+- No se escribe un publicador propio: se usa el nodo de `usb_cam`, arrancado con
+  el lanzador del profesor `launch_cam.launch.py`, que publica en `/image_raw`.
+
+### 3. Paso 2: ingesta de 10 imágenes distintas (Emilio, 3 y 4 de diciembre)
+
+- `image_ingestor` se suscribe a `/image_raw` y convierte cada mensaje con
+  `cv_bridge` a `bgr8`, el orden de color que usa OpenCV.
+- Una imagen cuenta como distinta (`frame_filter.py`) si cumple dos criterios:
+  - Marca de tiempo posterior a la última aceptada: descarta que llegue dos veces
+    la misma captura.
+  - Diferencia media por píxel suficiente frente a **todas** las aceptadas, no
+    solo frente a la última: descarta la escena quieta. El umbral es un
+    parámetro y debe superar el ruido del sensor.
+- La diferencia se calcula con `cv2.absdiff`, porque restar directamente dos
+  imágenes de 8 bits desborda.
+- Al reunir 10, el nodo deja de escuchar la cámara, las guarda
+  (`image_storage.py`) como `image_01.png` … `image_10.png` y termina solo.
+- Se guardan dentro de `src/`, que Docker monta desde el equipo, para poder
+  verlas fuera del contenedor.
+- Sin cámara (macOS o Windows) se puede probar con el publicador sintético
+  `cam2image` de `image_tools`.
