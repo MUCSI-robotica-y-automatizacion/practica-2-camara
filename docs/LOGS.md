@@ -45,3 +45,13 @@ Documentación interna de la actividad:
 
 - Se añade `ros-jazzy-camera-calibration` a los dos Dockerfile: la imagen base
   traía `usb_cam` y `cv_bridge`, pero no el calibrador que pide el paso 3.
+
+### 5. Corrección del lanzador de la cámara (Dylan, 7 de diciembre)
+
+Se cambia `launch_cam.launch.py`, del paquete base del profesor, solo en dos puntos:
+
+- El visor se abría en negro: pedía `usb_cam/image_raw`, pero `usb_cam` publica en
+  `image_raw`. El nombre del nodo no crea un espacio de nombres.
+- Las imágenes salían quemadas: `usb_cam` pone el brillo en 50 por defecto, y en
+  la webcam de desarrollo el rango va de -64 a 64, con 0 de fábrica. Con
+  `brightness: -1` el driver no lo toca. No restaura un valor ya cambiado.
