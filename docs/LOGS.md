@@ -55,3 +55,13 @@ Se cambia `launch_cam.launch.py`, del paquete base del profesor, solo en dos pun
 - Las imágenes salían quemadas: `usb_cam` pone el brillo en 50 por defecto, y en
   la webcam de desarrollo el rango va de -64 a 64, con 0 de fábrica. Con
   `brightness: -1` el driver no lo toca. No restaura un valor ya cambiado.
+
+### 6. Lectura del archivo de calibración (Dylan, 7 de diciembre)
+
+- `calibration_loader.py` lee el `ost.yaml` que guarda `cameracalibrator` y
+  devuelve el tamaño de imagen, la matriz de cámara y la distorsión.
+- La calibración se lee de un archivo y no del topic `camera_info`: así funciona
+  con el lanzador de la cámara sin configurar `usb_cam`. A cambio, al usar otra
+  cámara hay que cambiar el archivo.
+- Las matrices de rectificación y proyección no se leen: `cv2.undistort` no las
+  necesita.
