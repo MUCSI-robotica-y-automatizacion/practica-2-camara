@@ -65,3 +65,17 @@ Se cambia `launch_cam.launch.py`, del paquete base del profesor, solo en dos pun
   cámara hay que cambiar el archivo.
 - Las matrices de rectificación y proyección no se leen: `cv2.undistort` no las
   necesita.
+
+### 7. Paso 4: aplicación de la calibración (Dylan, 7 de diciembre)
+
+- `image_undistorter` se suscribe a `/image_raw`, convierte cada mensaje con
+  `cv_bridge` a `bgr8` (el formato con el que trabaja OpenCV), corrige la imagen
+  con `cv2.undistort` y la publica en `/image_undistorted`.
+- `alpha` vale 0 por defecto: la imagen corregida no tiene zonas negras, a cambio
+  de perder parte de los bordes. Es un parámetro del nodo.
+- El archivo de calibración se lee desde `src/` y no desde `install/`, para usar
+  una calibración nueva sin volver a compilar.
+- Si la imagen no tiene la resolución de la calibración, no se corrige y se
+  avisa: la matriz de cámara está expresada en píxeles.
+- Guarda una pareja de imágenes, antes y después, en `imagenes/`. Para eso
+  `ImageStorage` gana el método `save_image`.
