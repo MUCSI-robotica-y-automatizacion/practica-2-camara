@@ -40,3 +40,8 @@ Documentación interna de la actividad:
   verlas fuera del contenedor.
 - Sin cámara (macOS o Windows) se puede probar con el publicador sintético
   `cam2image` de `image_tools`.
+
+### 4. Calibrador de cámara en el entorno Docker (Dylan, 7 de diciembre)
+
+- Se añade `ros-jazzy-camera-calibration` a los dos Dockerfile: la imagen base
+  traía `usb_cam` y `cv_bridge`, pero no el calibrador que pide el paso 3.
