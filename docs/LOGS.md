@@ -79,3 +79,14 @@ Se cambia `launch_cam.launch.py`, del paquete base del profesor, solo en dos pun
   avisa: la matriz de cámara está expresada en píxeles.
 - Guarda una pareja de imágenes, antes y después, en `imagenes/`. Para eso
   `ImageStorage` gana el método `save_image`.
+
+### 8. Paso 3: calibración de la webcam de desarrollo (Dylan, 7 de diciembre)
+
+- Calibrada con `cameracalibrator`, a 640x480, con un tablero impreso de 8x6
+  esquinas interiores y 25 mm de lado. Resultado en
+  `config/camera_calibration.yaml`.
+- Hicieron falta tres intentos. El primero salió con la imagen quemada (ver
+  punto 5) y el segundo con la hoja curvada al sostenerla. En el tercero la hoja
+  quedó plana sobre la mesa y se movió la cámara.
+- El archivo vale solo para esta cámara y resolución. La del laboratorio se
+  calibra aparte.
