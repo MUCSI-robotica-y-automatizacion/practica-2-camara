@@ -20,17 +20,20 @@ def generate_launch_description():
                 "pixel_format": "yuyv",
                 "camera_frame_id": "usb_cam",
                 "io_method": "mmap",
+                # -1: no tocar el brillo. Por defecto usb_cam lo pone en 50, que quema la imagen
+                # en cámaras con otro rango.
+                "brightness": -1,
             }
         ],
     )
 
-    # Con el espacio de nombres (por ejemplo cam1) el topic es /cam1/usb_cam/image_raw
+    # El topic es relativo: /image_raw, o /cam1/image_raw con el espacio de nombres cam1
     visor = Node(
         package="rqt_image_view",
         executable="rqt_image_view",
         name="visor_imagen",
         output="screen",
-        arguments=["usb_cam/image_raw"],
+        arguments=["image_raw"],
     )
 
     return LaunchDescription(

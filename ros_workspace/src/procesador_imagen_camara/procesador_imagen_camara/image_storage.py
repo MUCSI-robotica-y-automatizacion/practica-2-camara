@@ -45,15 +45,48 @@ class ImageStorage:
             OSError: Si la carpeta no se puede crear o OpenCV no consigue
                 escribir alguna imagen.
         """
-        self._output_dir.mkdir(parents=True, exist_ok=True)
         saved_paths: list[Path] = []
         for index, frame in enumerate(frames, start=1):
             image_path: Path = self._build_image_path(index)
-            # cv2.imwrite no lanza excepción si falla: solo devuelve False.
-            if not cv2.imwrite(str(image_path), frame):
-                raise OSError(f'No se pudo escribir la imagen {image_path}')
+            self._write_image(image_path, frame)
             saved_paths.append(image_path)
         return saved_paths
+
+    def save_image(self, file_name: str, frame: np.ndarray) -> Path:
+        """
+        Guardar una imagen suelta con el nombre indicado.
+
+        Args:
+            file_name: Nombre del fichero, con su extensión.
+            frame: Imagen BGR a guardar.
+
+        Returns:
+            Ruta del fichero escrito.
+
+        Raises:
+            OSError: Si la carpeta no se puede crear o OpenCV no consigue
+                escribir la imagen.
+        """
+        image_path: Path = self._output_dir / file_name
+        self._write_image(image_path, frame)
+        return image_path
+
+    def _write_image(self, image_path: Path, frame: np.ndarray) -> None:
+        """
+        Escribir una imagen en disco creando la carpeta si hace falta.
+
+        Args:
+            image_path: Ruta completa del fichero de destino.
+            frame: Imagen BGR a guardar.
+
+        Raises:
+            OSError: Si la carpeta no se puede crear o OpenCV no consigue
+                escribir la imagen.
+        """
+        self._output_dir.mkdir(parents=True, exist_ok=True)
+        # cv2.imwrite no lanza excepción si falla: solo devuelve False.
+        if not cv2.imwrite(str(image_path), frame):
+            raise OSError(f'No se pudo escribir la imagen {image_path}')
 
     def _build_image_path(self, index: int) -> Path:
         """
