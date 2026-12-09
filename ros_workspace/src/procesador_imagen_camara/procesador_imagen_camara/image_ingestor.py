@@ -3,13 +3,12 @@ from pathlib import Path
 
 from cv_bridge import CvBridge, CvBridgeError
 import numpy as np
+from procesador_imagen_camara.frame_filter import FrameDistinctnessFilter
+from procesador_imagen_camara.image_storage import ImageStorage
 import rclpy
 from rclpy.node import Node
 from rclpy.time import Time
 from sensor_msgs.msg import Image
-
-from procesador_imagen_camara.frame_filter import FrameDistinctnessFilter
-from procesador_imagen_camara.image_storage import ImageStorage
 
 NODE_NAME: str = 'image_ingestor'
 IMAGE_TOPIC_PARAM: str = 'image_topic'
