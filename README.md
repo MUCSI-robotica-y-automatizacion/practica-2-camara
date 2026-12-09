@@ -103,7 +103,8 @@ cp /tmp/ost.yaml ~/ros_workspace/src/procesador_imagen_camara/config/camera_cali
 ```
 
 Cada cámara y resolución necesita su propia calibración. La versionada en el
-repositorio es de la webcam del equipo de desarrollo, a 640x480.
+repositorio es la de la webcam oficial de la práctica, a 640x480. Si se usa
+otra cámara, hay que repetir este paso y sustituir el archivo.
 
 ### 5. Paso 4: aplicar la calibración
 
@@ -137,9 +138,12 @@ corregida su borde debe verse recto.
 
 ### Prueba sin cámara (macOS / Windows)
 
-`image_tools` publica imágenes sintéticas en movimiento en `/image`:
+`image_tools` publica imágenes sintéticas en movimiento en `/image`. Se fija la
+resolución a 640x480 porque es la de la calibración: con la que usa por defecto
+(320x240), `image_undistorter` avisa y no corrige.
 
 ```bash
-ros2 run image_tools cam2image --ros-args -p burger_mode:=true
+ros2 run image_tools cam2image --ros-args -p burger_mode:=true -p width:=640 -p height:=480
 ros2 run procesador_imagen_camara image_ingestor --ros-args -p image_topic:=/image
+ros2 run procesador_imagen_camara image_undistorter --ros-args -p image_topic:=/image
 ```

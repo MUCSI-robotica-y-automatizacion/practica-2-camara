@@ -90,3 +90,35 @@ Se cambia `launch_cam.launch.py`, del paquete base del profesor, solo en dos pun
   quedó plana sobre la mesa y se movió la cámara.
 - El archivo vale solo para esta cámara y resolución. La del laboratorio se
   calibra aparte.
+- Esta calibración se sustituyó después por la de la webcam oficial (punto 10).
+
+### 9. Prueba sin cámara en macOS (Emilio, 8 de diciembre)
+
+- Docker Desktop en macOS no da acceso a la cámara USB, así que se usa el
+  publicador sintético `cam2image` a 640x480 en lugar de `usb_cam`.
+- `image_ingestor` guarda las 10 imágenes y termina solo.
+- `image_undistorter` publica `/image_undistorted` a unos 30 Hz y guarda la
+  pareja de imágenes de antes y después.
+- Con una imagen de 320x240 el nodo avisa una sola vez y no corrige, como se
+  esperaba.
+- Hubo que reconstruir la imagen de Docker para que incluyera
+  `camera_calibration`.
+
+### 10. Pruebas y calibración con la webcam oficial (Emilio y Dylan, 9 de diciembre)
+
+- Los cuatro pasos se prueban en Linux con la webcam oficial de la práctica, en
+  `/dev/video0`.
+- Paso 1: `launch_cam.launch.py` muestra la imagen con brillo correcto. Publica
+  a 3-4 Hz, pero esto no impide completar ningún paso.
+- Paso 2: la ingesta guarda 10 imágenes distintas y el contador no avanza con
+  la cámara quieta.
+- Paso 3: la calibración de Dylan (punto 8) no sirve, porque era de otra
+  webcam. Se calibra dos veces con el mismo tablero de 8x6 esquinas y 25 mm, y
+  los dos resultados coinciden: unos 3 % de diferencia en la focal y menos de
+  4 px en el centro. Se versiona el segundo.
+- La lente de esta webcam tiene una distorsión de barril fuerte (`k1` ≈ −0.44)
+  y su centro óptico está desplazado hacia la derecha (`cx` ≈ 354 px, frente a
+  los 320 del centro de la imagen). Como sale igual en las dos calibraciones,
+  es una característica de la cámara y no un error de calibración.
+- Paso 4: con la calibración nueva, las líneas rectas cerca de los bordes salen
+  rectas en `/image_undistorted`.
