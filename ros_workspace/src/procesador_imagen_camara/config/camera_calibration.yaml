@@ -4,14 +4,14 @@ camera_name: narrow_stereo
 camera_matrix:
   rows: 3
   cols: 3
-  data: [584.45987,   0.     , 317.1473 ,
-           0.     , 586.40291, 233.06938,
+  data: [646.75487,   0.     , 354.03313,
+           0.     , 648.43616, 221.55195,
            0.     ,   0.     ,   1.     ]
 distortion_model: plumb_bob
 distortion_coefficients:
   rows: 1
   cols: 5
-  data: [0.118866, -0.277917, 0.004353, 0.000326, 0.000000]
+  data: [-0.443769, 0.210467, -0.003188, -0.002440, 0.000000]
 rectification_matrix:
   rows: 3
   cols: 3
@@ -21,6 +21,6 @@ rectification_matrix:
 projection_matrix:
   rows: 3
   cols: 4
-  data: [590.16638,   0.     , 316.73995,   0.     ,
-           0.     , 592.81299, 233.97438,   0.     ,
+  data: [566.40973,   0.     , 361.11229,   0.     ,
+           0.     , 603.30328, 217.31872,   0.     ,
            0.     ,   0.     ,   1.     ,   0.     ]
