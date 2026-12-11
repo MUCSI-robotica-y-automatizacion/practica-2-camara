@@ -122,3 +122,13 @@ Se cambia `launch_cam.launch.py`, del paquete base del profesor, solo en dos pun
   es una característica de la cámara y no un error de calibración.
 - Paso 4: con la calibración nueva, las líneas rectas cerca de los bordes salen
   rectas en `/image_undistorted`.
+
+### 11. Publicador en el paquete propio y prueba de estilo (Dylan, 11 de diciembre)
+
+- El enunciado pide alojar todo el desarrollo en un paquete propio, y el paso 1
+  seguía en el del profesor (punto 2). Se añade `launch/camera.launch.py` a
+  `procesador_imagen_camara`: arranca `usb_cam` y el visor.
+- Conserva las correcciones del punto 5 y fija 640x480, la resolución de la
+  calibración. El dispositivo se elige con `video_device`.
+- `test_pep257` fallaba porque exigía las secciones al estilo NumPy, y el paquete
+  documenta con el formato de Google. Se excluyen solo esas tres reglas.

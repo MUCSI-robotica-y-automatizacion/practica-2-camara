@@ -15,9 +15,13 @@
 from ament_pep257.main import main
 import pytest
 
+# Reglas de las secciones de NumPy: no aplican porque el paquete documenta con
+# el formato de Google (Args, Returns).
+NUMPY_SECTION_RULES = ['D406', 'D407', 'D413']
+
 
 @pytest.mark.linter
 @pytest.mark.pep257
 def test_pep257():
-    rc = main(argv=['.', 'test'])
+    rc = main(argv=['.', 'test', '--add-ignore', *NUMPY_SECTION_RULES])
     assert rc == 0, 'Found code style errors / warnings'
