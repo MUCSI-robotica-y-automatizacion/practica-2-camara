@@ -13,6 +13,8 @@
 ros_workspace/src/procesador_imagen_camara/
 ├── config/
 │   └── camera_calibration.yaml  # Resultado de cameracalibrator
+├── launch/
+│   └── camera.launch.py         # Paso 1: publicador (usb_cam) y visor
 ├── procesador_imagen_camara/
 │   ├── image_ingestor.py        # Paso 2: nodo suscriptor, filtro y guardado
 │   ├── frame_filter.py          # Decide si una imagen es distinta (timestamp + píxeles)
@@ -44,7 +46,7 @@ source install/setup.bash
 ### 2. Paso 1: publicador de imágenes con `usb_cam`
 
 ```bash
-ros2 launch launcher_robots_lab_robotica launch_cam.launch.py cam_path:=/dev/video0
+ros2 launch procesador_imagen_camara camera.launch.py video_device:=/dev/video0
 ```
 
 Publica en `/image_raw` y abre `rqt_image_view` para ver la cámara.
